@@ -1,0 +1,14 @@
+# Ignore everything under the nine heavens
+*
+
+# Focus on the heavens themselved
+!.gitignore
+
+# Let the heavens gaze upon the necessary files and folders
+!alu/
+!alu/rtl/
+!alu/rtl/*
+!alu/testbench/
+!alu/testbench/*
+
+!/sta
