@@ -1,4 +1,4 @@
-module shift(
+module _shift(
     input [31:0] A, B,
     input Select,
     output reg [31:0] Y
@@ -12,7 +12,7 @@ module shift(
     end
 endmodule
 
-module compare(
+module _compare(
     input [31:0] A, B,
     input [1:0] Select,
     output Y

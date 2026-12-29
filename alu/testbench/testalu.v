@@ -5,7 +5,7 @@ module alu_tb;
     output [31:0] Result;
     output Carry, Sign, Zero, Parity, Overflow, Compare;
 
-    ALU DUT (A, B, Sel, Result, Carry, Sign, Zero, Parity, Overflow, Compare);
+    _ALU DUT (A, B, Sel, Result, Carry, Sign, Zero, Parity, Overflow, Compare);
     initial begin
         $dumpfile("ALU.vcd");
         $dumpvars(0, alu_tb);
