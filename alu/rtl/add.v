@@ -1,11 +1,9 @@
 // 1-bit Full Adder
 `timescale 1fs/1fs
 module ripple_carry_adder (
-    S, Cout, A, B, Cin
-);
     input A, B, Cin;
     output S, Cout;
-
+);
     wire t1, t2, t3;
 
     // Computing Sum
@@ -21,13 +19,11 @@ endmodule
 // 4-bit Ripple Carry Full Adder
 `timescale 10fs/1fs
 module adder4 (
-    S, Cout, A, B, Cin
-);
     input [3:0] A, B;
     input Cin;
     output [3:0] S;
     output Cout;
-
+);
     wire C1, C2, C3;
 
     // Using four 1-bit Ripple Carry Full Adders
@@ -39,13 +35,11 @@ endmodule
 
 `timescale 10fs/1fs
 module adder16 (
-    S, Cout, A, B, Cin
-);
     input [15:0] A, B;
     input Cin;
     output [15:0] S;
     output Cout;
-
+);
     wire C1, C2, C3;
 
     // Using four 4-bit Adders
@@ -57,13 +51,11 @@ endmodule
 
 `timescale 10fs/1fs
 module adder32 (
-    S, Cout, A, B, Cin
-);
     input [31:0] A, B;
     input Cin;
     output [31:0] S;
     output Cout;
-
+);
     wire C;
 
     // Using eight 4-bit Adders
@@ -73,14 +65,11 @@ endmodule
 
 // 4-bit Carry Lookahead Adder
 module carry_lookahead_adder (
-    S, Cout, A, B, Cin
-);
     input [3:0] A, B;
     input Cin;
     output [3:0] S;
     output Cout;
-
+);
     // Computing sum;
     
 endmodule
-

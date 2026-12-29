@@ -1,7 +1,5 @@
 `timescale 10fs/1fs
 module ALU(
-    A, B, Select, Result, Carry, Sign, Zero, Parity, Overflow, Compare
-);
     input integer A, B;
     input [2:0] Select; // This makes our ALU have 8 possible opcodes
     output reg [31:0] Result;
@@ -13,7 +11,7 @@ module ALU(
     output logic Parity;
     output logic Overflow;
     output logic Compare;
-
+);
     // Arithmatic result network
     wire [31:0] _add_res, _sub_res;
     wire _add_c, _sub_c;
