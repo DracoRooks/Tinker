@@ -7,13 +7,13 @@ module _ripple_carry_adder (
     wire t1, t2, t3;
 
     // Computing Sum
-    xor #1 G1 (S, A, B, Cin);
+    xor G1 (S, A, B, Cin);
 
     // Computing Carry
     and G2 (t1, A, B);
     and G3 (t2, B, Cin);
     and G4 (t3, Cin, A);
-    or #1 G5 (Cout, t1, t2, t3);
+    or G5 (Cout, t1, t2, t3);
 endmodule
 
 // 4-bit Ripple Carry Full Adder

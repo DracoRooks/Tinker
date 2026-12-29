@@ -30,7 +30,7 @@ module _core(
         .Overflow(_overflow)
     );
 
-    always @(negedge clk) begin
+    always @(posedge clk) begin
         _a <= A;
         _b <= B;
         _opcode <= opcode;
