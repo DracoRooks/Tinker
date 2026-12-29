@@ -8,11 +8,11 @@ module ALU(
     output reg Carry;
 
     // System flags
-    output reg Sign;
-    output reg Zero;
-    output reg Parity;
-    output reg Overflow;
-    output reg Compare;
+    output logic Sign;
+    output logic Zero;
+    output logic Parity;
+    output logic Overflow;
+    output logic Compare;
 
     // Arithmatic result network
     wire [31:0] _add_res, _sub_res;
@@ -25,37 +25,37 @@ module ALU(
     shift SHF (.A(A), .B(B), .Select(Select[0]), .Y(_shift_result));
 
     // Comparison network
-    output reg _cmp;
+    wire _cmp;
     compare CMP (.A(A), .B(B), .Select(Select[1:0]), .Y(_cmp));
 
     // Logical network
-    output reg _not, _and, _or;
+    wire _not, _and, _or;
 
     // Running opcode cases
     always @(*) begin
+        Result <= '0;
+        Carry <= '0;
+        Compare <= '0;
         casez (Select)
             3'b000: begin // Addition of two 32-bit integers
-                assign Result = _add_res;
-                assign Carry = _add_c;
+                Result <= _add_res;
+                Carry <= _add_c;
             end
             3'b001: begin // Subtraction of two 32-bit integers
-                assign Result = _sub_res;
-                assign Carry = _sub_c;
+                Result <= _sub_res;
+                Carry <= _sub_c;
             end
             3'b01?: begin
-                assign Result = _shift_result;
+                Result <= _shift_result;
             end
             3'b1??: begin
-                assign Compare = _cmp;
+                Compare <= _cmp;
             end
             default: begin
-                // assign Result = 32'd0;
-                // assign Carry = 1'b0;
-                // assign _cmp = 1'b0;
-                // assign _not = 1'b0;
-                // assign _and = 1'b0;
-                // assign _or = 1'b0;
-                $error("This OPCODE is not implemented yet!");
+                Result <= '0;
+                Carry <= '0;
+                Compare <= '0;
+                // $error("This OPCODE is not implemented yet!");
             end
         endcase
     end

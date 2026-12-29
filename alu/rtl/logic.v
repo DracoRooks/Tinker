@@ -5,9 +5,9 @@ module shift(
 );
     always @(*) begin
         case (Select)
-            1'b0: assign Y = A << B; // Left shift at opcode 010
-            1'b1: assign Y = A >>> B; // Arithmatic right shift at opcode 011
-            default: assign Y = 32'd0;
+            1'b0: Y <= A << B; // Left shift at opcode 010
+            1'b1: Y <= A >>> B; // Arithmatic right shift at opcode 011
+            default: Y <= 32'd0;
         endcase
     end
 endmodule
