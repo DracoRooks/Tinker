@@ -16,7 +16,20 @@ module alu_tb;
 
     always #5 clk <= ~clk;
 
-    _core DUT (A, B, Sel, clk, Result, Carry, Sign, Zero, Parity, Overflow, Compare);
+    _core DUT (
+        .A(A),
+        .B(B),
+        .opcode(Sel),
+        .clk(clk),
+        .Result(Result),
+        .Carry(Carry),
+        .Sign(Sign),
+        .Zero(Zero),
+        .Parity(Parity),
+        .Overflow(Overflow),
+        .Compare(Compare)
+    );
+
     initial begin
         #1 A = 120034; B = 120035; Sel = 'b001;
         #10 A = 2000; B = 100; Sel = 'b000;
