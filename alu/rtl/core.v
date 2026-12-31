@@ -1,20 +1,20 @@
 `timescale 10fs/1fs
 module _core(
     // Input registers
-    input reg [31:0] A, B,
+    input reg [15:0] A, B,
     input reg [2:0] opcode,
 
     // Clock signal
     input reg clk,
 
     // Output registers and flags
-    output reg [31:0] Result,
+    output reg [15:0] Result,
     output reg Carry, Compare, Sign, Zero, Parity, Overflow
 );
     // Declaring temporary
-    reg [31:0] _a, _b;
+    reg [15:0] _a, _b;
     reg [2:0] _opcode;
-    wire [31:0] _result;
+    wire [15:0] _result;
     wire _carry, _compare, _sign, _zero, _parity, _overflow;
 
     _ALU ALU(

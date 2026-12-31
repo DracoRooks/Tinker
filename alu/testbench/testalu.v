@@ -1,9 +1,9 @@
-`timescale 10fs/1fs
+`timescale 1fs/1fs
 module alu_tb;
-    integer A, B;
+    reg signed [15:0] A, B;
     reg [2:0] Sel;
     reg clk = 1'b0;
-    wire [31:0] Result;
+    wire [15:0] Result;
     wire Carry, Sign, Zero, Parity, Overflow, Compare;
 
     initial begin
@@ -31,7 +31,7 @@ module alu_tb;
     );
 
     initial begin
-        #1 A = 120034; B = 120035; Sel = 'b001;
+        #1 A = 12003; B = 12002; Sel = 'b001;
         #10 A = 2000; B = 100; Sel = 'b000;
         #10 B = 1200; Sel = 'b001;
         #10 A = 2000000000; B = 2000000000; Sel = 'b000;

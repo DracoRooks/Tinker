@@ -1,8 +1,8 @@
 `timescale 10fs/1fs
 module _ALU(
-    input integer A, B,
+    input signed [15:0] A, B,
     input [2:0] Select, // This makes our ALU have 8 possible opcodes
-    output reg [31:0] Result,
+    output reg signed [3:0] Result,
     output reg Carry,
 
     // System flags
@@ -13,13 +13,14 @@ module _ALU(
     output logic Compare
 );
     // Arithmatic result network
-    wire [31:0] _add_res, _sub_res;
+    wire [15:0] _add_res, _sub_res;
     wire _add_c, _sub_c;
-    _adder32 ADD (.S(_add_res), .Cout(_add_c), .A(A), .B(B), .Cin(1'b0));
-    _adder32 SUB (.S(_sub_res), .Cout(_sub_c), .A(A), .B(~B), .Cin(1'b1));
+
+    assign {_add_c, _add_res} = A + B;
+    assign {_sub_c, _sub_res} = A - B;
 
     // Left/Right shift network
-    wire [31:0] _shift_result;
+    wire [15:0] _shift_result;
     _shift SHF (.A(A), .B(B), .Select(Select[0]), .Y(_shift_result));
 
     // Comparison network
@@ -59,10 +60,10 @@ module _ALU(
     end
 
     // Updating flags
-    assign Sign = Result[31];
+    assign Sign = Result[15];
     assign Zero = ~|Result;
     assign Parity = ~^Result;
-    assign Overflow = A[31] & B[31] & ~Sign | ~A[31] & ~B[31] & Sign;
+    assign Overflow = A[15] & B[15] & ~Sign | ~A[15] & ~B[15] & Sign;
     // Overflow is fucked, wrong in many cases (e.g. (+1) - (+2) = (-1) and (-1) - (-2) = (+1) )
 
 endmodule
